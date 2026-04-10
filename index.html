@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タスクボード</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 17 L13 26 L28 8' stroke='%235c3a1e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, sans-serif;
+      background: #fdf6eb;
+      color: #3d2b1f;
+      min-height: 100vh;
+    }
+
+    /* ── ヘッダー ── */
+    header {
+      background: #fffbf4;
+      border-bottom: 1.5px solid #e2c49a;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      color: #5c3a1e;
+    }
+
+    .updated { font-size: 11px; color: #a08060; }
+
+    .pulse {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #6dbf6d;
+      margin-right: 4px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    /* ── メイン ── */
+    main { padding: 14px 16px; max-width: 640px; margin: 0 auto; }
+
+    /* ── カテゴリタブ ── */
+    .filter-tabs {
+      display: flex; gap: 7px;
+      overflow-x: auto; padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 13px; font-weight: 700;
+      border: 1.5px solid #d4b896;
+      cursor: pointer; white-space: nowrap;
+      background: #fffbf4; color: #7a5c3a;
+      transition: all 0.18s;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .tab:hover { background: #f5e8d4; }
+
+    .tab.active                               { background: #5c3a1e; color: #fff; border-color: #5c3a1e; }
+    .tab.active[data-filter="My"]             { background: #c08a10; border-color: #a07000; }
+    .tab.active[data-filter="リモラボ"]       { background: #4a8264; border-color: #2e6044; }
+    .tab.active[data-filter="AIコーチング"]   { background: #8e44ad; border-color: #6c2f8a; }
+    .tab.active[data-filter="リモートクラウド"] { background: #3a9080; border-color: #226855; }
+    .tab.active[data-filter="シンクインク"]   { background: #c85a10; border-color: #a03800; }
+
+    /* ── プロジェクトサブフィルター ── */
+    .project-bar {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: #f0f7f2;
+      border-radius: 10px;
+      border: 1.5px solid #b8d8c4;
+    }
+    .project-bar.hidden { display: none; }
+
+    .proj-tab {
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 12px; font-weight: 700;
+      border: 1.5px solid #90c0a8;
+      cursor: pointer; white-space: nowrap;
+      background: #fff; color: #3a6050;
+      transition: all 0.15s;
+    }
+    .proj-tab:hover { background: #ddf0e8; }
+    .proj-tab.active { background: #4a8264; color: #fff; border-color: #4a8264; }
+
+    /* ── カウント ── */
+    .task-count { font-size: 12px; color: #a08060; margin-bottom: 10px; }
+
+    /* ── セクション見出し ── */
+    .section-header {
+      font-family: 'Caveat', cursive;
+      font-size: 18px; font-weight: 700;
+      color: #9a7050;
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px dashed #e0c090;
+    }
+
+    /* ── タスクカード ── */
+    .task-card {
+      background: #fffef8;
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 8px;
+      border: 1.5px solid #e0cdb0;
+      border-left-width: 4px;
+      box-shadow: 0 1px 4px rgba(120,80,40,0.07);
+      display: flex; gap: 11px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+    .task-card:hover { box-shadow: 0 3px 10px rgba(120,80,40,0.12); }
+
+    .task-card[data-cat="リモラボ"]           { border-left-color: #4a8264; }
+    .task-card[data-cat="AIコーチング"]       { border-left-color: #8e44ad; }
+    .task-card[data-cat="リモートクラウド"]   { border-left-color: #3a9080; }
+    .task-card[data-cat="シンクインク"]       { border-left-color: #c85a10; }
+    .task-card[data-cat="My"]                 { border-left-color: #c08a10; }
+
+    .task-card.done { opacity: 0.55; background: #f8f5ee; }
+
+    /* ステータスドット */
+    .status-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin-top: 5px; flex-shrink: 0;
+    }
+    .status-dot.未着手 { background: #e8a020; }
+    .status-dot.進行中 { background: #4a8264; }
+    .status-dot.完了   { background: #5ab85a; }
+
+    .task-body { flex: 1; min-width: 0; }
+
+    .task-num {
+      font-size: 11px; font-weight: 700;
+      color: #c0a880; margin-bottom: 3px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .task-title {
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 5px; line-height: 1.4;
+      color: #3d2b1f;
+    }
+    .task-card.done .task-title { text-decoration: line-through; color: #b09070; }
+
+    .task-meta {
+      display: flex; gap: 5px; flex-wrap: wrap;
+      align-items: center; margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 11px; font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge.project  { background: #eef7ee; color: #3a7a3a; }
+    .badge.assignee { background: #fff5e0; color: #8a5a10; }
+    .badge.due      { background: #fff5e0; color: #9a6000; }
+    .badge.due.overdue { background: #ffe8e8; color: #c00020; }
+    .badge.status   { font-size: 10px; color: #a08060; background: none; padding: 0 2px; }
+
+    .task-note {
+      font-size: 12px; color: #7a6050; line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .empty {
+      text-align: center; padding: 60px 20px;
+      font-family: 'Caveat', cursive;
+      font-size: 22px; color: #b09070;
+    }
+    .loading {
+      text-align: center; padding: 80px 20px;
+      font-family: 'Caveat', cursive;
+      font-size: 20px; color: #b09070;
+    }
+    .spinner {
+      width: 28px; height: 28px;
+      border: 3px solid #e8d0b0;
+      border-top-color: #8b6a4a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-banner {
+      background: #ffe8e8; color: #c00;
+      padding: 12px 16px; border-radius: 10px;
+      border: 1.5px solid #e8a0a0;
+      font-size: 13px; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>タスクボード</h1>
+    <span class="updated"><span class="pulse"></span><span id="updated-at">読み込み中...</span></span>
+  </header>
+  <main>
+    <div class="filter-tabs" id="filter-tabs"></div>
+    <div class="project-bar hidden" id="project-bar"></div>
+    <div class="task-count" id="task-count"></div>
+    <div id="error-area"></div>
+    <div id="task-list"><div class="loading"><div class="spinner"></div>読み込み中…</div></div>
+  </main>
+
+  <script>
+    const GIST_ID = "01eee300d5e08e584030878336013454";
+    const LOCAL_FALLBACK = "./tasks.json";
+    const POLL_INTERVAL = 30000;
+
+    const CAT_ORDER = ["すべて", "My", "リモラボ", "AIコーチング", "リモートクラウド", "シンクインク"];
+
+    let allTasks = [];
+    let activeCat  = "すべて";
+    let activeProj = "すべて";
+
+    async function fetchTasks() {
+      try {
+        let data;
+        if (GIST_ID && GIST_ID !== "REPLACE_WITH_GIST_ID") {
+          const res = await fetch(
+            `https://api.github.com/gists/${GIST_ID}`,
+            { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" }
+          );
+          if (!res.ok) throw new Error(`GitHub API: ${res.status}`);
+          const gist = await res.json();
+          data = JSON.parse(Object.values(gist.files)[0].content);
+        } else {
+          const res = await fetch(LOCAL_FALLBACK + "?t=" + Date.now());
+          if (!res.ok) throw new Error("ローカルファイルが見つかりません");
+          data = await res.json();
+        }
+        document.getElementById("error-area").innerHTML = "";
+        return data;
+      } catch (e) {
+        document.getElementById("error-area").innerHTML =
+          `<div class="error-banner">⚠️ 読み込みエラー: ${e.message}</div>`;
+        return null;
+      }
+    }
+
+    function formatDate(iso) {
+      if (!iso) return null;
+      const d = new Date(iso);
+      const today = new Date(); today.setHours(0,0,0,0);
+      const diff = d - today;
+      if (diff < 0) return { label: iso.slice(5,10) + " 期限切れ", overdue: true };
+      if (diff === 0) return { label: "今日", overdue: false };
+      if (diff <= 86400000) return { label: "明日", overdue: false };
+      return { label: iso.slice(5,10), overdue: false };
+    }
+
+    function buildCatTabs() {
+      const existing = new Set(allTasks.map(t => t.category).filter(Boolean));
+      const tabs = CAT_ORDER.filter(c => c === "すべて" || existing.has(c));
+      const el = document.getElementById("filter-tabs");
+      el.innerHTML = tabs.map(c =>
+        `<button class="tab${activeCat===c?" active":""}" data-filter="${c}">${c}</button>`
+      ).join("");
+      el.querySelectorAll(".tab").forEach(btn =>
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.filter;
+          activeProj = "すべて";
+          render();
+        })
+      );
+    }
+
+    function buildProjBar() {
+      const bar = document.getElementById("project-bar");
+      if (activeCat !== "リモラボ") { bar.classList.add("hidden"); return; }
+      bar.classList.remove("hidden");
+      const projs = ["すべて", ...new Set(
+        allTasks.filter(t => t.category === "リモラボ").map(t => t.project).filter(Boolean)
+      )];
+      bar.innerHTML = projs.map(p =>
+        `<button class="proj-tab${activeProj===p?" active":""}" data-proj="${p}">${p}</button>`
+      ).join("");
+      bar.querySelectorAll(".proj-tab").forEach(btn =>
+        btn.addEventListener("click", () => { activeProj = btn.dataset.proj; render(); })
+      );
+    }
+
+    function render() {
+      buildCatTabs();
+      buildProjBar();
+
+      let tasks = activeCat === "すべて"
+        ? allTasks
+        : allTasks.filter(t => t.category === activeCat);
+
+      if (activeCat === "リモラボ" && activeProj !== "すべて") {
+        tasks = tasks.filter(t => t.project === activeProj);
+      }
+
+      const active = tasks.filter(t => t.status !== "完了");
+      const done   = tasks.filter(t => t.status === "完了");
+
+      document.getElementById("task-count").textContent =
+        `未完了 ${active.length}件 / 全 ${tasks.length}件`;
+
+      if (tasks.length === 0) {
+        document.getElementById("task-list").innerHTML = `<div class="empty">🎉 タスクなし！</div>`;
+        return;
+      }
+
+      let html = "";
+      if (active.length > 0) {
+        if (done.length > 0) html += `<div class="section-header">進行中・未着手</div>`;
+        html += active.map(cardHtml).join("");
+      }
+      if (done.length > 0) {
+        html += `<div class="section-header">✅ 完了</div>`;
+        html += done.map(cardHtml).join("");
+      }
+      document.getElementById("task-list").innerHTML = html;
+    }
+
+    function cardHtml(t) {
+      const isDone  = t.status === "完了";
+      const due     = formatDate(t.due);
+      const isOther = t.assignee && t.assignee !== "あつこ";
+      return `
+        <div class="task-card${isDone?" done":""}" data-cat="${esc(t.category||"")}">
+          <div class="status-dot ${t.status}"></div>
+          <div class="task-body">
+            ${t.num ? `<div class="task-num">#${t.num}</div>` : ""}
+            <div class="task-title">${esc(t.title)}</div>
+            <div class="task-meta">
+              ${t.project ? `<span class="badge project">📁 ${esc(t.project)}</span>` : ""}
+              ${isOther   ? `<span class="badge assignee">👤 ${esc(t.assignee)}</span>` : ""}
+              ${due       ? `<span class="badge due${due.overdue?" overdue":""}">📅 ${due.label}</span>` : ""}
+              <span class="badge status">${t.status}</span>
+            </div>
+            ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ""}
+          </div>
+        </div>`;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function fmtUpdated(iso) {
+      const d = new Date(iso);
+      return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} 更新`;
+    }
+
+    async function refresh() {
+      const data = await fetchTasks();
+      if (!data) return;
+      allTasks = data.tasks || [];
+      document.getElementById("updated-at").textContent = fmtUpdated(data.updated_at);
+      render();
+    }
+
+    refresh();
+    setInterval(refresh, POLL_INTERVAL);
+  </script>
+</body>
+</html>
