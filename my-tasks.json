@@ -1,0 +1,271 @@
+{
+  "updated_at": "2026-04-10T17:30:00+09:00",
+  "tasks": [
+    {
+      "num": 1, "id": "t001",
+      "title": "達也さんへ確認Slackメッセージ送付",
+      "category": "リモラボ", "project": "積み上げタイム", "assignee": "あつこ",
+      "status": "未着手", "due": "2026-04-10",
+      "note": "積み上げタイムのファシリ・アシスタント依頼について確認。"
+    },
+    {
+      "num": 2, "id": "t006",
+      "title": "おゆわりさんに積み上げタイムアプリのサンプル作成依頼",
+      "category": "リモラボ", "project": "積み上げタイム", "assignee": "あつこ",
+      "status": "未着手", "due": "2026-04-10",
+      "note": "【急ぎ】ブラウザキャッシュベース。参加スタンプ（最大4回/日）＋タスク完了数の2軸。週次表示でスクショ投稿推奨。"
+    },
+    {
+      "num": 3, "id": "t007",
+      "title": "積み上げタイム バナー発注（森加さんへ）",
+      "category": "リモラボ", "project": "積み上げタイム", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "バナーには具体的なテーマを明記する方針で発注。クリエイティブ依頼スキルで要件定義→クリエイティブ管理DBに登録。"
+    },
+    {
+      "num": 4, "id": "t009",
+      "title": "積み上げタイム 誘導コンテンツ（GPT）の洗い出し",
+      "category": "リモラボ", "project": "積み上げタイム", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "PJタスクとして管理。詐欺案件GPTの修正も含む。"
+    },
+    {
+      "num": 5, "id": "n001",
+      "title": "詐欺案件見極めくん 修正依頼をかける",
+      "category": "リモラボ", "project": "積み上げタイム", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 6, "id": "n002",
+      "title": "詐欺案件見極めくん GPT/Gem リニューアル要件設計",
+      "category": "リモラボ", "project": "積み上げタイム", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 7, "id": "t003",
+      "title": "CoachMe（コーチミー）をリモメンご褒美ギフトPJに追加",
+      "category": "リモラボ", "project": "リモメンご褒美ギフト", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "コーチミーのリモメン活用動線をPJに紐付ける。"
+    },
+    {
+      "num": 8, "id": "n003",
+      "title": "新ギフトの実施方法・フローを設計し、やすはさんに共有する",
+      "category": "リモラボ", "project": "リモメンご褒美ギフト", "assignee": "あつこ",
+      "status": "未着手", "due": "2026-04-11",
+      "note": "新ギフトの申請〜受取フローをざっくり設計し、やすはに共有して実行計画に繋げる。"
+    },
+    {
+      "num": 9, "id": "n004",
+      "title": "申請ページのUI・実装可否を池田さんに相談する",
+      "category": "リモラボ", "project": "リモメンご褒美ギフト", "assignee": "あつこ",
+      "status": "未着手", "due": "2026-04-09",
+      "note": "見積もり・リソース確認含む。"
+    },
+    {
+      "num": 10, "id": "n005",
+      "title": "ギフト商品を確定し、池田さんにサイト実装（giftee以外の商品対応）を相談する",
+      "category": "リモラボ", "project": "リモメンご褒美ギフト", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 11, "id": "n006",
+      "title": "リモメンご褒美ギフト マニュアルの最終レビューを完了する",
+      "category": "リモラボ", "project": "リモメンご褒美ギフト", "assignee": "やすは",
+      "status": "未着手", "due": "2026-04-30",
+      "note": "4回目まで引き継ぎ可能な状態にする。担当：やすは。"
+    },
+    {
+      "num": 12, "id": "n007",
+      "title": "リモメン プレゼント案を半年分決定する",
+      "category": "リモラボ", "project": "リモメンご褒美ギフト", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "もちこさん稼働確認→プレゼント案決定。体制：そよさん（4/25卒業まで）・楓さん（PL）・お祝いさん・もちこさん。"
+    },
+    {
+      "num": 13, "id": "n008",
+      "title": "コンテンツ管理ユニットがマニュアルだけで自走できるか確認・承認する",
+      "category": "リモラボ", "project": "朝昼夜活ライブ化", "assignee": "あつこ",
+      "status": "未着手", "due": "2026-05-08",
+      "note": "朝昼夜活ライブ化 フェーズ8。"
+    },
+    {
+      "num": 14, "id": "n009",
+      "title": "引き継ぎパッケージをまみと確認し「自走できる」合意を得る",
+      "category": "リモラボ", "project": "朝昼夜活ライブ化", "assignee": "あつこ",
+      "status": "未着手", "due": "2026-05-15",
+      "note": "朝昼夜活ライブ化 フェーズ10。"
+    },
+    {
+      "num": 15, "id": "n010",
+      "title": "メンバーアンケート項目を整理する",
+      "category": "リモラボ", "project": "アンケート", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "5月末から大幅刷新＋L-step移行の方針あり。"
+    },
+    {
+      "num": 16, "id": "n011",
+      "title": "振り返りフォーム最終版 → 土屋さんへ確認依頼",
+      "category": "リモラボ", "project": "アンケート", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "振り返りフォーム改訂案_v3.mdを確認し、土屋さんへ依頼をかける。"
+    },
+    {
+      "num": 17, "id": "n012",
+      "title": "リモシティ数値管理シートをKPI管理シートに統合",
+      "category": "リモラボ", "project": "KPI管理", "assignee": "コンテンツ管理ユニット",
+      "status": "未着手", "due": null,
+      "note": "コンテンツ管理ユニット担当。"
+    },
+    {
+      "num": 18, "id": "n013",
+      "title": "昇格率仮説文書：Notion保存・次アクション",
+      "category": "リモラボ", "project": "組織設計", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "①Notion保存・アウトプットDB登録 ②各部署フィードバック反映した次バージョン作成 ③空白地帯のユニット帰属の意思決定 ④受注率施策の方針整合確認。"
+    },
+    {
+      "num": 19, "id": "n014",
+      "title": "ウタゲ移行・コンテンツパッケージ化の方針を決める",
+      "category": "リモラボ", "project": "組織設計", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "目的別コンテンツパッケージをウタゲで先行作成する方針の確定。サイトが分かれてしまう問題の最適解を出す。"
+    },
+    {
+      "num": 20, "id": "n015",
+      "title": "クエスト ゼロイチ突破カテゴリのステージ分け見直し",
+      "category": "リモラボ", "project": "組織設計", "assignee": "コンテンツ管理ユニット",
+      "status": "未着手", "due": null,
+      "note": "知る→プロフィール作成→応募→案件獲得→昇格申請の順に再設計。まみさん確認済み。"
+    },
+    {
+      "num": 21, "id": "n016",
+      "title": "コンテンツ管理ユニットの作業単価を決める",
+      "category": "リモラボ", "project": "組織設計", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 22, "id": "t005",
+      "title": "Self-Lounge（セルフラウンジ）の担当者を確定する",
+      "category": "リモラボ", "project": "セルフラウンジ", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "ほのかさん（企画管理ユニット）に依頼するか、CSとのMTGで確認する形にするか決める。"
+    },
+    {
+      "num": 23, "id": "n017",
+      "title": "リモラジオ プレイリスト案を作る",
+      "category": "リモラボ", "project": "プレイリスト", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 24, "id": "t004",
+      "title": "プロジェクトリーダーが情報DB追記しているか確認",
+      "category": "リモラボ", "project": "全体管理", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "PM mtgで決定。各PJリーダーが情報共有DBに順次追記しているかチェック。"
+    },
+    {
+      "num": 25, "id": "t008",
+      "title": "企画情報を森加さんに配信用として共有",
+      "category": "リモラボ", "project": "全体管理", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "積み上げタイム・オンライン合宿などの5月企画情報を配信チームに共有する。"
+    },
+    {
+      "num": 26, "id": "n018",
+      "title": "PM：共通タスクの変更内容を確認・更新する",
+      "category": "リモラボ", "project": "全体管理", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "Notionプロジェクト管理.mdの「共通タスク」セクションの変更点が確定したら更新する。"
+    },
+    {
+      "num": 27, "id": "n019",
+      "title": "TelegramチャンネルBot設定コマンドの確認・実行",
+      "category": "リモラボ", "project": "全体管理", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 28, "id": "n020",
+      "title": "週次レポート入力（プロダクト部）",
+      "category": "リモラボ", "project": "全体管理", "assignee": "あつこ",
+      "status": "未着手", "due": "2026-04-09",
+      "note": "毎週水曜午前中締切。担当セクション：「2. 課題や問題点 > ワーカー側」。"
+    },
+    {
+      "num": 29, "id": "n021",
+      "title": "クラウドソーシングサイト比較まとめページ（Notion）の構想・要件設計",
+      "category": "リモラボ", "project": "全体管理", "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 30, "id": "n022",
+      "title": "コーチングシートのポイント・イメージをまとめて広部さんに共有",
+      "category": "AIコーチング", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": "2026-04-10",
+      "note": "PatternA/B比較資料とコーチングシートPatternBシートを共有。4/12ケンさんすり合わせの事前材料。"
+    },
+    {
+      "num": 31, "id": "n023",
+      "title": "コーチングシートのブラッシュアップ",
+      "category": "AIコーチング", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "4/12 広部さん×ケンさんのすり合わせ完了後に着手。習慣化の記録項目追加・月ごとの進捗可視化。"
+    },
+    {
+      "num": 32, "id": "n024",
+      "title": "動画制作PJ進行",
+      "category": "リモートクラウド", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": ""
+    },
+    {
+      "num": 33, "id": "n025",
+      "title": "動画BGM選定",
+      "category": "リモートクラウド", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "動画に使うBGMを選ぶ。"
+    },
+    {
+      "num": 34, "id": "n026",
+      "title": "動画3本目 スライド原稿完成",
+      "category": "リモートクラウド", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "動画3本目のスライド原稿を完成させる。"
+    },
+    {
+      "num": 35, "id": "t002",
+      "title": "佐伯案件（三木くん）要件定義",
+      "category": "シンクインク", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "途中まで話を進めた要件定義を順次対応する。"
+    },
+    {
+      "num": 36, "id": "n027",
+      "title": "Claude Code：Slack通知 承認待ちHooks設定",
+      "category": "My", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "Claude Codeが承認待ちで止まったときにSlackへ通知するHooks設定。難易度★★☆"
+    },
+    {
+      "num": 37, "id": "n028",
+      "title": "Claude Code：カスタムスキルの追加作成",
+      "category": "My", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "候補：KPIレポートスキル・パイプライン実行スキル・週次振り返りスキルなど。"
+    },
+    {
+      "num": 38, "id": "n029",
+      "title": "Claude Code：Slack Bot KPI確認・タスク管理連携",
+      "category": "My", "project": null, "assignee": "あつこ",
+      "status": "未着手", "due": null,
+      "note": "SlackからKPI確認・タスク管理ができるボットを作る。Slack通知Hooks設定が終わってから着手推奨。難易度★★★"
+    }
+  ]
+}
